@@ -1,46 +1,37 @@
 #include <iostream>
+#include <vector>
 using namespace std;
-int binary_search(int arr[], int start, int end, int target)
-{
-    if (start > end)
-        return -1;
-    int mid = (end + start) / 2;
-    if (arr[mid] == target)
-    {
-        return mid;
+
+int linear_search(const vector<int>& arr, int target) {
+    for (int i = 0; i < static_cast<int>(arr.size()); i++) {
+        if (arr[i] == target) {
+            return i;
+        }
     }
-    else if (arr[mid] > target)
-    {
-        return binary_search(arr, start, mid - 1, target);
-    }
-    else
-    {
-        return binary_search(arr, mid + 1, end, target);
-    }
+    return -1;
 }
-int main()
-{
+
+int main() {
     int n;
-    cout << "Enter the number of elements :";
+    cout << "Enter the number of elements: ";
     cin >> n;
-    int arr[n];
-    cout << "Enter the elements in array :";
-    for (int i = 0; i < n; i++)
-    {
+
+    vector<int> arr(n);
+    cout << "Enter the elements in array: ";
+    for (int i = 0; i < n; i++) {
         cin >> arr[i];
     }
+
     int target;
-    cout << "Enter the target element :";
+    cout << "Enter the target element: ";
     cin >> target;
 
-    int result = binary_search(arr, 0, n - 1, target);
+    int result = linear_search(arr, target);
+    if (result != -1) {
+        cout << "Element found at index: " << result << endl;
+    } else {
+        cout << "Element not found" << endl;
+    }
 
-    if (result != -1)
-    {
-        cout << "Element found at index: " << result;
-    }
-    else
-    {
-        cout << "-1 (Element not found)";
-    }
+    return 0;
 }
